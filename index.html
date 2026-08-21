@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohan Krishna Bandela — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#eef2ee;
+    --ink-2:#f8faf8;
+    --panel:rgba(255,255,255,.58);
+    --line:rgba(31,58,45,.16);
+    --parchment:#17221d;
+    --parchment-dim:#53635a;
+    --gold:#b87916;
+    --gold-dim:#a67b35;
+    --moss:#327857;
+    --glow:rgba(255,255,255,.82);
+    --shadow:0 24px 70px rgba(32,61,46,.14);
+    --radius:10px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --ink:#0d1511;
+      --ink-2:#131e18;
+      --panel:rgba(24,38,32,.68);
+      --line:rgba(199,225,205,.16);
+      --parchment:#f2eee3;
+      --parchment-dim:#b9c2b9;
+      --gold:#e0ad4b;
+      --gold-dim:#9c7d40;
+      --moss:#70ab8d;
+      --glow:rgba(255,255,255,.08);
+      --shadow:0 30px 70px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(106,171,127,.22), transparent 28rem),
+      radial-gradient(circle at 88% 30%, rgba(216,166,62,.13), transparent 26rem),
+      var(--ink);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    margin:0;
+    color:var(--parchment);
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--ink-2) 76%, transparent);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 24px rgba(15,35,24,.08);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--gold);letter-spacing:0.5px;}
+  .logo span{color:var(--parchment-dim);}
+  .navlinks{display:flex;gap:28px;font-size:14px;}
+  .navlinks a{color:var(--parchment-dim);font-family:'JetBrains Mono',monospace;font-size:13px;transition:color .2s;position:relative;}
+  .navlinks a:hover, .navlinks a.active{color:var(--gold);}
+  .navlinks a .idx{color:var(--gold-dim);margin-right:4px;}
+  .navbtn{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    border:1px solid var(--gold-dim);color:var(--gold);
+    padding:8px 16px;border-radius:6px;transition:all .2s;
+    box-shadow:inset 0 1px 0 var(--glow), 0 8px 20px rgba(15,35,24,.08);
+  }
+  .navbtn:hover{background:var(--gold);color:var(--ink);}
+  .navtoggle{display:none;background:none;border:none;color:var(--parchment);font-size:22px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    padding:96px 0 80px;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;color:var(--moss);font-size:13px;
+    display:flex;align-items:center;gap:8px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--moss);box-shadow:0 0 8px var(--moss);}
+  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1px;}
+  .hero h1 .accent{color:var(--gold);}
+  .hero-sub{color:var(--parchment-dim);font-size:17px;margin-top:20px;max-width:480px;}
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px 22px;border-radius:6px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .btn-primary{background:var(--gold);color:var(--ink);font-weight:600;}
+  .btn-primary:hover{background:#e8ba55;transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--parchment);}
+  .btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold);}
+  .social-row{display:flex;gap:16px;margin-top:36px;}
+  .social-row a{
+    width:38px;height:38px;border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;color:var(--parchment-dim);
+    transition:all .2s;
+  }
+  .social-row a:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* terminal card */
+  .term{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(18px);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:color-mix(in srgb, var(--ink-2) 72%, transparent);border-bottom:1px solid var(--line);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#e2554c;} .dot.y{background:#e0b13c;} .dot.g{background:#4fae6e;}
+  .term-title{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--parchment-dim);}
+  .term-body{padding:26px 24px;font-family:'JetBrains Mono',monospace;font-size:13.5px;}
+  .term-body .prompt{color:var(--moss);}
+  .term-body .cmd{color:var(--parchment);}
+  .term-line{margin-bottom:10px;}
+  .term-out{color:var(--parchment-dim);margin:0 0 16px 0;padding-left:0;}
+  .photo-frame{
+    width:100px;height:100px;border-radius:8px;overflow:hidden;border:1px solid var(--line);
+    float:right;margin-left:16px;margin-bottom:12px;
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--gold);vertical-align:middle;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  section{padding:88px 0;border-top:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:44px;}
+  .sec-num{font-family:'JetBrains Mono',monospace;color:var(--gold-dim);font-size:14px;}
+  .sec-head h2{font-size:30px;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+  .about-grid p{color:var(--parchment-dim);font-size:16px;}
+  .fact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;}
+  .fact-list li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:14px;}
+  .fact-list .k{font-family:'JetBrains Mono',monospace;color:var(--parchment-dim);}
+  .fact-list .v{color:var(--parchment);font-weight:500;text-align:right;}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:28px;border-left:1px solid var(--line);display:grid;gap:36px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:"";position:absolute;left:-33px;top:4px;width:9px;height:9px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--gold);
+  }
+  .tl-date{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:13px;margin-bottom:4px;}
+  .tl-item h3{font-size:18px;margin-bottom:4px;}
+  .tl-item .sub{color:var(--parchment-dim);font-size:14px;}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+  .skill-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    transition:border-color .2s, transform .2s, box-shadow .2s;backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 var(--glow), 0 12px 30px rgba(15,35,24,.06);
+  }
+  .skill-card:hover{border-color:var(--gold-dim);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .skill-card .tag{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:12px;margin-bottom:12px;display:block;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12.5px;padding:5px 10px;border-radius:5px;background:var(--ink-2);
+    border:1px solid var(--line);color:var(--parchment-dim);font-family:'JetBrains Mono',monospace;
+  }
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+  .proj-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;position:relative;overflow:hidden;transition:transform .25s, border-color .25s;backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 var(--glow), 0 12px 30px rgba(15,35,24,.06);
+  }
+  .proj-card:hover{transform:translateY(-4px);border-color:var(--gold-dim);}
+  .proj-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .25s;
+  }
+  .proj-card:hover::before{opacity:1;}
+  .proj-idx{font-family:'JetBrains Mono',monospace;color:var(--gold-dim);font-size:12px;}
+  .proj-card h3{margin:10px 0 10px;font-size:19px;}
+  .proj-card p{color:var(--parchment-dim);font-size:14.5px;margin:0;}
+
+  /* certs */
+  .cert-list{display:grid;gap:14px;}
+  .cert-item{
+    display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 20px;backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 var(--glow), 0 12px 30px rgba(15,35,24,.05);
+  }
+  .cert-item .badge{
+    font-family:'JetBrains Mono',monospace;color:var(--gold);border:1px solid var(--gold-dim);
+    border-radius:6px;padding:6px 10px;font-size:12px;flex-shrink:0;
+  }
+  .cert-item span.name{font-size:14.5px;color:var(--parchment);}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .form-row{display:grid;gap:16px;}
+  input,textarea{
+    width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:12px 14px;color:var(--parchment);font-family:'Inter',sans-serif;font-size:14px;backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 var(--glow);
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--gold-dim);}
+  textarea{resize:vertical;min-height:120px;}
+  .contact-info{display:grid;gap:18px;align-content:start;}
+  .ci-row{display:flex;gap:14px;align-items:center;}
+  .ci-icon{
+    width:38px;height:38px;border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;
+  }
+  .ci-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--parchment-dim);}
+  .ci-value{font-size:14.5px;}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer p{margin:0;color:var(--parchment-dim);font-size:13px;font-family:'JetBrains Mono',monospace;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .cursor{animation:none;}
+  }
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:48px;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+    .navlinks{position:fixed;top:64px;left:0;right:0;background:var(--ink-2);flex-direction:column;
+      padding:20px 28px;border-bottom:1px solid var(--line);display:none;gap:16px;}
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">~/mohan<span>.dev</span></div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about"><span class="idx">01</span>about</a>
+      <a href="#education"><span class="idx">02</span>education</a>
+      <a href="#skills"><span class="idx">03</span>skills</a>
+      <a href="#projects"><span class="idx">04</span>projects</a>
+      <a href="#experience"><span class="idx">05</span>experience</a>
+      <a href="#contact"><span class="idx">06</span>contact</a>
+    </div>
+    <a href="#contact" class="navbtn">Get in touch</a>
+    <button class="navtoggle" id="navtoggle">☰</button>
+  </nav>
+</header>
+
+<section class="hero wrap" style="border-top:none;padding-top:96px;">
+  <div>
+    <div class="eyebrow">available for internships &amp; entry roles</div>
+    <h1>Mohan Krishna<br>Bandela<span class="accent">.</span></h1>
+    <p class="hero-sub">Computer Science undergraduate building at the intersection of <strong style="color:var(--parchment)">AI/ML</strong> and <strong style="color:var(--parchment)">full‑stack engineering</strong> — from fraud‑detection models to booking platforms.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="#contact" class="btn btn-ghost">Download résumé</a>
+    </div>
+    <div class="social-row">
+      <a href="mailto:mohankrishnabandela@gmail.com" title="Email">✉</a>
+      <a href="https://www.linkedin.com/in/mohan-krishna-bandela-329aba37b/" title="LinkedIn" target="_blank" rel="noopener">in</a>
+      <a href="https://github.com/Mohan225016c" title="GitHub" target="_blank" rel="noopener">⌥</a>
+    </div>
+  </div>
+
+  <div class="term">
+    <div class="term-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <div class="term-title">mohan@kluniversity: ~</div>
+    </div>
+    <div class="term-body">
+      <div class="photo-frame"><img src="assets/profile.jpg" alt="Mohan Krishna Bandela"></div>
+      <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+      <p class="term-out">mohan_krishna — B.Tech CSE @ KL University<br>CGPA 8.6/10.0 · Vijayawada, India</p>
+      <div class="term-line"><span class="prompt">$</span> <span class="cmd">cat focus.txt</span></div>
+      <p class="term-out">Machine Learning · Full Stack Dev<br>DSA · DBMS · Operating Systems</p>
+      <div class="term-line"><span class="prompt">$</span> <span class="cmd">status</span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+      <p>I'm a Computer Science undergraduate passionate about Artificial Intelligence, Machine Learning, Full Stack Development, and Software Engineering, with strong programming and problem‑solving skills. I'm looking for opportunities to contribute technical expertise and keep learning emerging technologies — one project at a time.</p>
+    </div>
+    <ul class="fact-list reveal">
+      <li><span class="k">location</span><span class="v">Vijayawada, India</span></li>
+      <li><span class="k">university</span><span class="v">KL University</span></li>
+      <li><span class="k">degree</span><span class="v">B.Tech, Computer Science</span></li>
+      <li><span class="k">cgpa</span><span class="v">8.6 / 10.0</span></li>
+      <li><span class="k">email</span><span class="v">mohankrishnabandela@gmail.com</span></li>
+      <li><span class="k">phone</span><span class="v">+91 78932 25671</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Education</h2></div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2027</div>
+        <h3>B.Tech, Computer Science Engineering</h3>
+        <div class="sub">KL University, Vijayawada · CGPA 8.6 / 10.0</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021 — 2023</div>
+        <h3>Intermediate (TSBIE)</h3>
+        <div class="sub">Sri Chaityana Arts and Science Junior Kalasala, Khammam · 891 / 1000</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021</div>
+        <h3>CBSE Schooling</h3>
+        <div class="sub">Harvest Public School, Khammam · 353 / 500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Technical Skills</h2></div>
+    <div class="skill-grid reveal">
+      <div class="skill-card">
+        <span class="tag">languages</span>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="tag">web technologies</span>
+        <div class="chip-row"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="tag">database</span>
+        <div class="chip-row"><span class="chip">MySQL</span><span class="chip">SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="tag">ai / ml</span>
+        <div class="chip-row"><span class="chip">Machine Learning</span><span class="chip">Artificial Intelligence</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="tag">tools</span>
+        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Linux</span></div>
+      </div>
+      <div class="skill-card">
+        <span class="tag">core subjects</span>
+        <div class="chip-row"><span class="chip">DSA</span><span class="chip">OOPs</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Projects</h2></div>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <span class="proj-idx">// fraud detection</span>
+        <h3>Ecommerce Fraud Detection</h3>
+        <p>ML-based fraud detection system built in Python with predictive analytics — anomaly detection, preprocessing pipelines, and model evaluation.</p>
+      </div>
+      <div class="proj-card">
+        <span class="proj-idx">// healthcare systems</span>
+        <h3>Blood Banking System</h3>
+        <p>Blood bank management system handling donors, patients, and inventory, with SQL database connectivity and request tracking.</p>
+      </div>
+      <div class="proj-card">
+        <span class="proj-idx">// web platform</span>
+        <h3>Travelling Booking Platform</h3>
+        <p>Responsive web app with booking and authentication modules, backend integration, and secure login functionality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Internships</h2></div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">Jul 2025 — Sep 2025</div>
+        <h3>AI‑ML Virtual Internship</h3>
+        <div class="sub">EduSkills (AICTE) · Supervised learning, preprocessing, and AI/ML workflows in Python</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Apr 2025 — May 2025</div>
+        <h3>Foundations of AI Internship</h3>
+        <div class="sub">Microsoft &amp; AICTE · AI fundamentals and intelligent systems training</div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:64px;"><span class="sec-num">•</span><h2 style="font-size:22px;">Certifications</h2></div>
+    <div class="cert-list reveal">
+      <div class="cert-item"><span class="badge">cert</span><span class="name">Data Analysis with Python — FreeCodeCamp</span></div>
+      <div class="cert-item"><span class="badge">cert</span><span class="name">Aviatrix Certified Engineer (ACE) &amp; Multicloud Network Associate</span></div>
+      <div class="cert-item"><span class="badge">cert</span><span class="name">Data Analytics Essentials — Cisco Networking Academy</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Contact</h2></div>
+      <p style="color:var(--parchment-dim);margin-bottom:28px;">Have a role, project, or idea in mind? Send a message — I reply within a day.</p>
+      <form class="form-row" onsubmit="event.preventDefault(); alert('Thanks! This demo form is not yet connected to a backend — email me directly at mohankrishnabandela@gmail.com');">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;justify-self:start;">Send message →</button>
+      </form>
+    </div>
+    <div class="contact-info reveal">
+      <div class="ci-row">
+        <div class="ci-icon">✉</div>
+        <div><div class="ci-label">email</div><div class="ci-value"><a href="mailto:mohankrishnabandela@gmail.com">mohankrishnabandela@gmail.com</a></div></div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">☎</div>
+        <div><div class="ci-label">phone</div><div class="ci-value"><a href="tel:+917893225671">+91 78932 25671</a></div></div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">⌖</div>
+        <div><div class="ci-label">location</div><div class="ci-value">Vijayawada, India</div></div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">in</div>
+        <div><div class="ci-label">linkedin</div><div class="ci-value"><a href="https://www.linkedin.com/in/mohan-krishna-bandela-329aba37b/" target="_blank" rel="noopener">/in/mohan-krishna-bandela</a></div></div>
+      </div>
+      <div class="ci-row">
+        <div class="ci-icon">⌥</div>
+        <div><div class="ci-label">github</div><div class="ci-value"><a href="https://github.com/Mohan225016c" target="_blank" rel="noopener">github.com/Mohan225016c</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Mohan Krishna Bandela</p>
+    <p>built with html · css · js</p>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navA = document.querySelectorAll('.navlinks a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navA.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
